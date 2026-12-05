@@ -240,7 +240,7 @@ struct VisionAboutContent: View {
         } footer: {
             VStack {
                 Text("智悲佛网")
-                Text("版本 " + AppInfo.version)
+                Text(AppInfo.aboutVersion)
             }
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
