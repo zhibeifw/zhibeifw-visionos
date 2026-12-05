@@ -369,7 +369,7 @@ struct VisionArtwork: View {
         .onGeometryChange(for: Int.self) { coverRequestPx(Int($0.size.width * scale)) } action: { requestedPx = $0 }
         .task(id: [path, String(requestedPx), String(origin.version)]) {
             guard requestedPx > 0 else { return }
-            let loaded = await ImageLoader.shared.load(path, maxPixel: requestedPx)
+            let loaded = await ImageLoader.shared.loadVisibleCover(path, maxPixel: requestedPx)
             guard !Task.isCancelled else { return }
             image = loaded
         }
